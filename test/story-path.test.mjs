@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, realpathSync, symlinkSync, writeFileSync } from
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { decodeStoryPath, resolveStoryFile } from "../skills/unslop/scripts/story-path.mjs";
+import { contentType, decodeStoryPath, resolveStoryFile } from "../skills/unslop/scripts/story-path.mjs";
 
 // A root with a sibling whose name starts with the root's, the shape
 // the prefix check gets wrong: /tmp/x/site vs /tmp/x/site-private.
@@ -74,4 +74,14 @@ test("decodes an escaped request path and drops the query", () => {
 test("a malformed escape decodes to null instead of throwing", () => {
   assert.equal(decodeStoryPath("/__story/50%off.png"), null);
   assert.equal(decodeStoryPath("/__story/%E0%A4%A"), null);
+});
+
+test("module scripts and JSON go out with types Chrome will run", () => {
+  assert.equal(contentType("/site/app.mjs"), "text/javascript");
+  assert.equal(contentType("/site/data.json"), "application/json");
+  assert.equal(contentType("/site/app.js"), "text/javascript");
+});
+
+test("an unknown extension falls back to octet-stream", () => {
+  assert.equal(contentType("/site/model.glb"), "application/octet-stream");
 });

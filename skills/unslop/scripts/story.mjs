@@ -2,8 +2,8 @@ import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { dirname, extname, join, resolve } from "node:path";
-import { decodeStoryPath, resolveStoryFile } from "./story-path.mjs";
+import { dirname, join, resolve } from "node:path";
+import { contentType, decodeStoryPath, resolveStoryFile } from "./story-path.mjs";
 
 const usage = "usage: node story.mjs <story.html> <out.mp4> [--wide], or node story.mjs <story.html> --play to watch it live in a browser window";
 const args = process.argv.slice(2);
@@ -384,7 +384,6 @@ const runtime = `
 })();
 `;
 
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".mp4": "video/mp4" };
 const server = createServer((request, response) => {
   const path = decodeStoryPath(request.url);
   if (path === null) {
@@ -400,7 +399,7 @@ const server = createServer((request, response) => {
     response.writeHead(404);
     return response.end();
   }
-  response.writeHead(200, { "content-type": types[extname(target).toLowerCase()] ?? "application/octet-stream" });
+  response.writeHead(200, { "content-type": contentType(target) });
   response.end(readFileSync(target));
 });
 await new Promise((done) => server.listen(0, "127.0.0.1", done));
