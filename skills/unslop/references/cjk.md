@@ -27,7 +27,7 @@ Most CJK slop is a Latin screen with the words swapped. The type rules were made
 
 - Sentence case does not apply. The same habit as uppercase tracked labels shows up as a small bold label above every heading. Keep one only where it says something the heading does not.
 - A full sentence keeps its period even in a caption: a polite Korean sentence ending in 요 or 다, or a Japanese or Chinese sentence ending in 。. Labels, buttons and titles still have none.
-- Japanese and Chinese use full-width punctuation (、。「」), Korean uses Latin punctuation. Do not mix the two on one screen.
+- Japanese and Chinese use full-width punctuation. Japanese and Traditional Chinese quote with corner brackets (、。「」), Simplified Chinese with curly quotes (，。“”‘’). Korean uses Latin punctuation. Do not mix the two on one screen.
 
 ---
 
