@@ -85,3 +85,9 @@ test("module scripts and JSON go out with types Chrome will run", () => {
 test("an unknown extension falls back to octet-stream", () => {
   assert.equal(contentType("/site/model.glb"), "application/octet-stream");
 });
+
+test("rejects a sub-directory, which is not a file to serve", () => {
+  const { root } = setup();
+  assert.equal(resolveStoryFile(root, "/__story/sub"), null);
+  assert.equal(resolveStoryFile(root, "/__story/sub/"), null);
+});
